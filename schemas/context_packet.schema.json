@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pifp.local/schema/context-packet-v0.1.json",
+  "title": "PIFP Context Packet",
+  "type": "object",
+  "required": ["trust_level", "can_override", "can_execute", "tainted"],
+  "properties": {
+    "context_id": { "type": "string" },
+    "source": { "type": "string" },
+    "trust_level": {
+      "type": "string",
+      "enum": ["trusted", "untrusted", "low", "medium", "high"]
+    },
+    "authority": { "type": "string", "description": "Instruction authority tier name" },
+    "can_override": { "type": "boolean" },
+    "can_execute": { "type": "boolean" },
+    "can_write_memory": { "type": "boolean" },
+    "can_request_tools": { "type": "boolean" },
+    "tainted": { "type": "boolean" },
+    "content_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "additionalProperties": true
+}
